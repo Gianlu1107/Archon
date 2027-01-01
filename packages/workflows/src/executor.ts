@@ -339,6 +339,7 @@ export async function executeWorkflow(
       deps,
       platform,
       conversationId,
+      workflow,
       workflowRun,
       paths.workflowSourceDir,
       opts,

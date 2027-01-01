@@ -16,11 +16,13 @@ import { BUNDLED_IS_BINARY } from '@archon/paths';
 // same host command the CLI publishes for its own runs. A release server takes both from `bin.ts`.
 import { publishArchonCliCommand } from '@archon/paths/cli-command';
 import { recordLoadedEngine } from '@archon/paths/engine-fingerprint';
+import { archonBuild } from '@archon/git/archon-build';
 import type { ServerLaunchOptions } from '@archon/paths/server-launch';
 if (!BUNDLED_IS_BINARY) {
   publishArchonCliCommand();
   recordLoadedEngine();
 }
+await archonBuild(); // Each run this server executes records it; the checkout can move later.
 
 import { getArchonConfigPath, getPluginsPath } from '@archon/paths';
 import { registerHostProviders } from '@archon/core/providers/register-host-providers';
@@ -125,7 +127,6 @@ import {
   removeServerRecord,
   writeServerRecord,
 } from '@archon/paths/server-discovery';
-import { readArchonCommit } from '@archon/git/archon-commit';
 import { appVersion } from './app-version';
 import { setServerForgeSources } from './services/forge-sources';
 import { serverOperatorDeps } from './services/operator-deps';
@@ -283,7 +284,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<void> {
     drainQueuedStarts: resourceStarts.drain,
     operatorDeps,
     webDistPath: opts.webDistPath,
-    commit: await readArchonCommit(),
+    commit: (await archonBuild()).commit,
   });
 
   warnWebAuthHeaderTrust(bind);

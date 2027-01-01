@@ -276,7 +276,7 @@ async function prepareBinding(
         metadata: {
           ...bindingRunMetadata(
             workflow,
-            preparedWorkflowSourceRecord(source),
+            preparedWorkflowSourceRecord(source, workflow),
             origin,
             startInputsMetadata(inputs, given),
             preparedAi,
