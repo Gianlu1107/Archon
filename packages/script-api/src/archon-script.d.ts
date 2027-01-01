@@ -3229,6 +3229,7 @@ declare module 'archon:script' {
       readonly waitingSince: string;
       readonly deadline: string;
       readonly overdue: boolean;
+      readonly cannotEndReason?: string;
     }>;
     readonly questions: ReadonlyArray<{
       readonly kind: 'ask';
@@ -3594,6 +3595,7 @@ declare module 'archon:script' {
         readonly about: string | {
           readonly branch: string;
         };
+        readonly cannotEndReason?: string;
       }>;
       readonly deadline: string;
     } | {
@@ -5115,6 +5117,7 @@ declare module 'archon:script' {
         readonly waitingSince: string;
         readonly deadline: string;
         readonly overdue: boolean;
+        readonly cannotEndReason?: string;
       }>;
       readonly questions: ReadonlyArray<{
         readonly kind: 'ask';
@@ -5480,6 +5483,7 @@ declare module 'archon:script' {
           readonly about: string | {
             readonly branch: string;
           };
+          readonly cannotEndReason?: string;
         }>;
         readonly deadline: string;
       } | {
